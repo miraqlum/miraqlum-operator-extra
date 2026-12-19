@@ -1,0 +1,4 @@
+* text=auto eol=lf
+plugin/** -text
+*.png -text
+*.mo -text
