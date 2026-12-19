@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- Update an installed plugin to the current WordPress.org release while keeping it active or inactive.
+- Get a clearer explanation when WordPress refuses a change before it starts. Supported earlier refusals can be resolved when you review and approve a fresh request in the same conversation.
+- Download the latest installer from the [permanent ZIP link](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest/download/miraqlum-operator-extra.zip). Each release also includes its versioned ZIP.
+
 ## 1.1.2
 
 - First public release of MiraQlum Operator Extra. Choose which maintenance and website-code tasks your existing AI connection may perform.

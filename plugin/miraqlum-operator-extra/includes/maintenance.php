@@ -115,7 +115,7 @@ final class Maintenance {
         );
         $register( 'miraqlum-extra/read-wordpress-org-plugin-lifecycle', array(
             'label' => __( 'Read WordPress.org plugin lifecycle state', 'miraqlum-operator-extra' ),
-            'description' => __( 'Resolves one exact official WordPress.org slug and returns whether it is installed, its exact version, and activation state. Use this for installed-state inspection or approved deletion.', 'miraqlum-operator-extra' ),
+            'description' => __( 'Reads the installed version, activation state and current WordPress.org release for one exact plugin.', 'miraqlum-operator-extra' ),
             'category' => 'miraqlum-extra-maintenance',
             'input_schema' => array( 'type' => 'object', 'properties' => array( 'slug' => $plugin_slug ), 'required' => array( 'slug' ), 'additionalProperties' => false ),
             'output_schema' => $lifecycle_output,
@@ -125,7 +125,7 @@ final class Maintenance {
         ) );
         $register( 'miraqlum-extra/update-wordpress-org-plugin-lifecycle', array(
             'label' => __( 'Update WordPress.org plugin lifecycle', 'miraqlum-operator-extra' ),
-            'description' => __( 'Installs the current official WordPress.org plugin release or removes an exact inactive plugin. Checks the expected state and native permissions.', 'miraqlum-operator-extra' ),
+            'description' => __( 'Installs or updates a plugin to the current WordPress.org release, keeping its activation state on update. Can also remove an inactive plugin.', 'miraqlum-operator-extra' ),
             'category' => 'miraqlum-extra-maintenance',
             'input_schema' => array(
                 'type' => 'object',
@@ -274,7 +274,7 @@ final class Maintenance {
         }
         if ( $current['value']['version'] !== $desired_version ) {
             $updated = version_compare( $desired_version, $current['value']['version'], '<' )
-                ? $this->restore_plugin_to_official_version( $plugin, $desired_version )
+                ? $this->replace_with_official_version( $plugin, $desired_version )
                 : $this->update_plugin_to_offered_version( $plugin, $current['value']['version'], $desired_version );
             if ( is_wp_error( $updated ) ) { return $updated; }
         }
@@ -312,7 +312,21 @@ final class Maintenance {
         if ( $expected_installed && ! $desired_installed ) {
             return current_user_can( 'delete_plugins' ) ?: $this->maintenance_error( 'miraqlum_plugin_delete_forbidden', __( 'This account cannot delete plugins.', 'miraqlum-operator-extra' ), 403 );
         }
-        return $this->maintenance_error( 'miraqlum_plugin_lifecycle_transition_invalid', __( 'Use the exact plugin-state Ability for updates and activation changes.', 'miraqlum-operator-extra' ), 409 );
+        if ( $expected_installed && $desired_installed && $this->is_current_release_update( $input['expected_value'], $input['desired_value'] ) ) {
+            return current_user_can( 'update_plugins' ) ?: $this->maintenance_error( 'miraqlum_plugin_update_forbidden', __( 'This account cannot update plugins.', 'miraqlum-operator-extra' ), 403 );
+        }
+        return $this->invalid_plugin_transition();
+    }
+
+    private function is_current_release_update( array $expected, array $desired ): bool {
+        return $this->valid_lifecycle_state( $expected ) && $this->valid_lifecycle_state( $desired )
+            && $expected['installed'] && $desired['installed'] && $expected['status'] === $desired['status']
+            && $desired['version'] === $expected['official_version'] && $desired['official_version'] === $expected['official_version']
+            && version_compare( $desired['version'], $expected['version'], '>' );
+    }
+
+    private function invalid_plugin_transition(): \WP_Error {
+        return $this->maintenance_error( 'miraqlum_plugin_lifecycle_transition_invalid', __( 'An installed plugin can be updated here only to the current WordPress.org release while keeping its activation state.', 'miraqlum-operator-extra' ), 409 );
     }
 
     public function update_wordpress_org_plugin_lifecycle( mixed $input ): array|\WP_Error {
@@ -351,9 +365,18 @@ final class Maintenance {
             }
             $deleted = $this->delete_inactive_plugin( $plugin );
             if ( is_wp_error( $deleted ) ) { return $deleted; }
+        } elseif ( $this->is_current_release_update( $current['value'], $desired ) ) {
+            $plugin = (string) $current['plugin'];
+            if ( Authority::protected_plugin( $plugin ) ) {
+                return $this->maintenance_error( 'miraqlum_connector_self_update_blocked', __( 'The active MiraQlum Connector cannot maintain itself through its own request.', 'miraqlum-operator-extra' ), 409 );
+            }
+            $updated = $this->replace_with_official_version( $plugin, $desired['version'], true );
+            if ( is_wp_error( $updated ) ) { return $updated; }
         } else {
-            return $this->maintenance_error( 'miraqlum_plugin_lifecycle_transition_invalid', __( 'Use the exact plugin-state Ability for updates and activation changes.', 'miraqlum-operator-extra' ), 409 );
+            return $this->invalid_plugin_transition();
         }
+        // Core clears its update snapshot during software changes. Refresh on this write, before the independent reads.
+        if ( $was_installed ) { wp_update_plugins(); }
         return $this->wordpress_org_plugin_lifecycle_state( $slug );
     }
 
@@ -534,6 +557,7 @@ final class Maintenance {
         $result = $upgrader->install( $official['package'], array( 'clear_update_cache' => true ) );
         if ( is_wp_error( $result ) ) { return $result; }
         if ( true !== $result ) { return $this->maintenance_error( 'miraqlum_plugin_install_failed', __( 'WordPress did not confirm the plugin installation.', 'miraqlum-operator-extra' ), 500 ); }
+        wp_update_plugins();
         $plugin = $this->installed_plugin_for_wordpress_org_slug( $slug );
         if ( is_wp_error( $plugin ) ) { return $plugin; }
         if ( null === $plugin ) { return $this->maintenance_error( 'miraqlum_plugin_install_readback_failed', __( 'The installed plugin could not be resolved after installation.', 'miraqlum-operator-extra' ), 500 ); }
@@ -601,18 +625,23 @@ final class Maintenance {
 
     private function installed_plugin_for_wordpress_org_slug( string $slug ): string|\WP_Error|null {
         $this->load_plugin_api();
-        wp_update_plugins();
         $updates = get_site_transient( 'update_plugins' );
         $candidates = array();
+        $unverified = false;
         foreach ( get_plugins() as $plugin => $data ) {
+            $directory = dirname( $plugin );
+            if ( '.' !== $directory && $slug !== $directory ) { continue; }
             $entry = is_object( $updates ) && isset( $updates->response[ $plugin ] ) ? $updates->response[ $plugin ] : ( is_object( $updates ) && isset( $updates->no_update[ $plugin ] ) ? $updates->no_update[ $plugin ] : null );
             $entry_slug = is_object( $entry ) && isset( $entry->slug ) ? (string) $entry->slug : '';
-            $directory = dirname( $plugin );
-            if ( hash_equals( $slug, $entry_slug ) && ( '.' === $directory || hash_equals( $slug, $directory ) ) ) { $candidates[] = $plugin; }
+            if ( $slug === $entry_slug ) { $candidates[] = $plugin; }
+            elseif ( '' === $entry_slug || $slug === $directory ) { $unverified = true; }
         }
         $candidates = array_values( array_unique( $candidates ) );
         if ( count( $candidates ) > 1 ) {
             return $this->maintenance_error( 'miraqlum_wordpress_org_identity_ambiguous', __( 'More than one installed plugin matches the WordPress.org slug.', 'miraqlum-operator-extra' ), 409 );
+        }
+        if ( $unverified ) {
+            return $this->maintenance_error( 'miraqlum_wordpress_org_identity_unverified', __( 'The installed plugin cannot be bound unambiguously to a WordPress.org slug.', 'miraqlum-operator-extra' ), 409 );
         }
         return $candidates[0] ?? null;
     }
@@ -667,21 +696,21 @@ final class Maintenance {
         return true;
     }
 
-    private function restore_plugin_to_official_version( string $plugin, string $desired_version ): bool|\WP_Error {
+    private function replace_with_official_version( string $plugin, string $desired_version, bool $current_only = false ): bool|\WP_Error {
         if ( ! current_user_can( 'update_plugins' ) ) {
             return $this->maintenance_error( 'miraqlum_plugin_update_forbidden', __( 'This account cannot update plugins.', 'miraqlum-operator-extra' ), 403 );
         }
         $history = $this->official_wordpress_org_plugin_history( $plugin );
         if ( is_wp_error( $history ) ) { return $history; }
-        if ( ! isset( $history['versions'][ $desired_version ] ) ) {
-            return $this->maintenance_error( 'miraqlum_plugin_version_unavailable', __( 'The approved older version is not available from the verified WordPress.org release history.', 'miraqlum-operator-extra' ), 409 );
+        if ( ! isset( $history['versions'][ $desired_version ] ) || ( $current_only && $desired_version !== $history['official_version'] ) ) {
+            return $this->maintenance_error( 'miraqlum_plugin_version_unavailable', __( 'WordPress.org could not confirm the approved plugin release.', 'miraqlum-operator-extra' ), 409 );
         }
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
         if ( ! function_exists( 'request_filesystem_credentials' ) || ! function_exists( 'WP_Filesystem' ) ) {
-            return $this->maintenance_error( 'miraqlum_plugin_filesystem_api_unavailable', __( 'The WordPress Filesystem API is unavailable for this plugin restore.', 'miraqlum-operator-extra' ), 500 );
+            return $this->maintenance_error( 'miraqlum_plugin_filesystem_api_unavailable', __( 'WordPress could not open the plugin files for this version change.', 'miraqlum-operator-extra' ), 500 );
         }
-        $skin = new \Automatic_Upgrader_Skin();
+        $skin = new \Automatic_Upgrader_Skin( array( 'plugin' => $plugin ) );
         $allowed = Authority::before_effect();
         if ( is_wp_error( $allowed ) ) { return $allowed; }
         $result = ( new \Plugin_Upgrader( $skin ) )->install(
@@ -690,7 +719,7 @@ final class Maintenance {
         );
         if ( is_wp_error( $result ) ) { return $result; }
         if ( true !== $result ) {
-            return $this->maintenance_error( 'miraqlum_plugin_restore_failed', __( 'WordPress did not confirm the plugin version restore.', 'miraqlum-operator-extra' ), 500 );
+            return $this->maintenance_error( 'miraqlum_plugin_restore_failed', __( 'WordPress did not confirm the plugin version change.', 'miraqlum-operator-extra' ), 500 );
         }
         $after = $this->plugin_state( $plugin );
         if ( is_wp_error( $after ) ) { return $after; }
@@ -748,7 +777,7 @@ final class Maintenance {
         if ( ! isset( $versions[ (string) $plugins[ $plugin ]['Version'] ] ) ) {
             return $this->maintenance_error( 'miraqlum_wordpress_org_current_version_unverified', __( 'The installed version is not present in the verified WordPress.org release history.', 'miraqlum-operator-extra' ), 409 );
         }
-        return array( 'slug' => $slug, 'versions' => $versions );
+        return array( 'slug' => $slug, 'versions' => $versions, 'official_version' => (string) ( $api->version ?? '' ) );
     }
 
     private function is_canonical_wordpress_org_package( string $url, string $slug, string $version ): bool {

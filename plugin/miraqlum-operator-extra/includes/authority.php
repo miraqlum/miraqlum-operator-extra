@@ -213,7 +213,7 @@ final class Authority {
 
     private static function matches_base( array $state ): bool {
         $base = self::base();
-        if ( ! $base || ! in_array( $state['version'] ?? '', array( VERSION, '0.1.2', '0.1.1' ), true ) ) { return false; }
+        if ( ! $base || ! in_array( $state['version'] ?? '', array( VERSION, '1.1.2', '0.1.2', '0.1.1' ), true ) ) { return false; }
         foreach ( $base as $key => $value ) { if ( $value !== ( $state[$key] ?? null ) ) { return false; } }
         $actor = get_userdata( (int) ( $state['actor_id'] ?? 0 ) );
         return $actor && user_can( $actor, 'manage_options' );
@@ -276,7 +276,34 @@ final class Authority {
         $prior = get_current_user_id();
         try {
             wp_set_current_user( (int) $s['actor_id'] );
-            return self::run( $s, $e );
+            if ( 'POST' === $e['method'] && '/miraqlum-extra/v1/maintenance/close-legacy-refusal' === $e['route'] ) {
+                return self::close_legacy_refusal( $s, $e );
+            }
+            $reason = null;
+            $result = self::run( $s, $e, $reason );
+            if ( $result instanceof \WP_HTTP_Response && $result->get_status() >= 400 ) {
+                $body = $result->get_data();
+                if ( is_array( $body['data'] ?? null ) ) {
+                    unset( $body['data']['mqextra_phase'], $body['data']['mqextra_reason'] );
+                    $result->set_data( $body );
+                }
+            }
+            if ( ! is_wp_error( $result ) ) { return $result; }
+            $data = $result->get_error_data();
+            if ( null === $reason && ( ! is_array( $data ) || ! array_intersect( array( 'mqextra_phase', 'mqextra_reason' ), array_keys( $data ) ) ) ) { return $result; }
+            // Only our pre-dispatch checks may attest to a refusal before a write.
+            $data = is_array( $data ) ? $data : array();
+            unset( $data['mqextra_phase'], $data['mqextra_reason'] );
+            if ( null !== $reason && in_array( $e['method'], array( 'POST', 'DELETE' ), true )
+                && is_string( $e['operation_id'] ?? null ) && preg_match( '/^[0-9a-f]{64}$/D', $e['operation_id'] ) ) {
+                $marker = self::PREFIX . hash( 'sha256', $s['generation'] . $e['operation_id'] );
+                // Close this operation atomically, so a delayed duplicate cannot execute it later.
+                if ( Local_State::write( $marker, array( 'raw' => null ), array( 'at' => time(), 'outcome' => 'refused_before_dispatch' ) ) ) {
+                    $data['mqextra_phase'] = 'before_native_dispatch';
+                    $data['mqextra_reason'] = $reason;
+                }
+            }
+            return new \WP_Error( $result->get_error_code(), $result->get_error_message(), $data );
         } catch ( \Throwable $exception ) {
             return self::error( 'native_outcome_requires_readback', 409 );
         } finally {
@@ -285,8 +312,53 @@ final class Authority {
         }
     }
 
-    private static function run( array $s, array $e ): mixed {
-        $ops = array_filter( self::operations(), static fn( $op ) => in_array( $op['scope'], $s['scopes'], true ) );
+    /** Seal the original 1.1.2 operation ID so no delayed copy can reach the native writer. */
+    private static function close_legacy_refusal( array $grant, array $envelope ): array|\WP_Error {
+        if ( '1.1.2' !== $grant['version'] || is_multisite() || ! in_array( 'maintenance', $grant['scopes'], true ) ) {
+            return self::error( 'effect_not_delegated' );
+        }
+        $body = $envelope['body'] ?? null;
+        $fields = array( 'job_id', 'target_id', 'receipt_id', 'prior_operation_id', 'ability', 'input' );
+        if ( ! empty( $envelope['query'] ) || ! is_array( $body ) || count( $body ) !== count( $fields )
+            || array_diff( $fields, array_keys( $body ) ) || 'miraqlum-extra/update-wordpress-org-plugin-lifecycle' !== $body['ability'] ) {
+            return self::error( 'invalid_input', 400 );
+        }
+        foreach ( array( 'job_id' => '/^mq_job_[A-Za-z0-9_-]{1,128}$/D', 'target_id' => '/^mq_target_[A-Za-z0-9_-]{1,128}$/D',
+            'receipt_id' => '/^mq_receipt_[0-9a-f]{32}$/D', 'prior_operation_id' => '/^[0-9a-f]{64}$/D' ) as $field => $pattern ) {
+            if ( ! is_string( $body[$field] ) || ! preg_match( $pattern, $body[$field] ) ) { return self::error( 'invalid_input', 400 ); }
+        }
+        $input = $body['input'];
+        if ( ! is_array( $input ) || count( $input ) !== 3 || ! is_string( $input['slug'] ?? null )
+            || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $input['slug'] )
+            || true !== ( $input['expected_value']['installed'] ?? null ) || true !== ( $input['desired_value']['installed'] ?? null ) ) {
+            return self::error( 'invalid_input', 400 );
+        }
+        $permission = ( new Maintenance() )->can_update_wordpress_org_plugin_lifecycle( $input );
+        if ( true !== $permission ) { return is_wp_error( $permission ) ? $permission : self::error( 'native_permission_required' ); }
+        $mutation = wp_json_encode( array( 'ability', $body['job_id'], $body['target_id'], $body['ability'], 'delete' ), JSON_UNESCAPED_SLASHES );
+        $operation = hash( 'sha256', wp_json_encode( array( $grant['generation'], $mutation ), JSON_UNESCAPED_SLASHES ) );
+        if ( ! hash_equals( $operation, $body['prior_operation_id'] ) ) { return self::error( 'binding_mismatch', 409 ); }
+
+        self::$frame = array( 'generation' => $grant['generation'], 'scope' => 'maintenance' );
+        $current = self::before_effect();
+        if ( is_wp_error( $current ) ) { return $current; }
+        $receipt = array( 'state' => 'legacy_refusal_sealed', 'prior_operation_id' => $operation, 'receipt_id' => $body['receipt_id'] )
+            + array_intersect_key( $grant, array_flip( array( 'site_id', 'site_key', 'generation', 'channel' ) ) );
+        ksort( $input['expected_value'] );
+        ksort( $input['desired_value'] );
+        ksort( $input );
+        $seal = $receipt + array( 'input_sha256' => hash( 'sha256', wp_json_encode( $input, JSON_UNESCAPED_SLASHES ) ) );
+        $marker = self::PREFIX . hash( 'sha256', $grant['generation'] . $operation );
+        if ( ! Local_State::write( $marker, array( 'raw' => null ), $seal ) ) {
+            $stored = Local_State::read( $marker );
+            if ( is_wp_error( $stored ) || $stored['value'] !== $seal ) { return self::error( 'verify_first', 409 ); }
+        }
+        return $receipt;
+    }
+
+    private static function run( array $s, array $e, ?string &$reason ): mixed {
+        $catalog = self::operations();
+        $ops = array_filter( $catalog, static fn( $op ) => in_array( $op['scope'], $s['scopes'], true ) );
         $prefix = '/wp-abilities/v1/abilities';
         if ( 'GET' === $e['method'] && $prefix === $e['route'] ) {
             $result = array();
@@ -301,7 +373,11 @@ final class Authority {
                 return array( 'name' => $name ) + array_intersect_key( $ops[$name]['definition'], array_flip( array( 'label','description','category','input_schema','output_schema','meta' ) ) );
             }
         }
-        if ( ! preg_match( '#^/wp-abilities/v1/abilities/(miraqlum-extra/[a-z0-9-]+)/run$#D', $e['route'], $match ) || ! isset( $ops[$match[1]] ) ) { return self::error( 'effect_not_delegated' ); }
+        if ( ! preg_match( '#^/wp-abilities/v1/abilities/(miraqlum-extra/[a-z0-9-]+)/run$#D', $e['route'], $match ) ) { return self::error( 'effect_not_delegated' ); }
+        if ( ! isset( $ops[$match[1]] ) ) {
+            if ( isset( $catalog[$match[1]] ) ) { $reason = 'grant_denied'; }
+            return self::error( 'effect_not_delegated' );
+        }
         $op = $ops[$match[1]];
         $methods = $op['write'] ? array( 'POST', 'DELETE' ) : array( 'GET' );
         if ( ! in_array( $e['method'], $methods, true ) ) { return self::error( 'method_not_delegated' ); }
@@ -322,10 +398,18 @@ final class Authority {
         if ( is_wp_error( $check ) ) { return $check; }
         $input = rest_sanitize_value_from_schema( $input, $schema, 'input' );
         if ( is_wp_error( $input ) ) { return $input; }
-        if ( true !== ( $op['permission'] )( $input ) ) { return self::error( 'native_permission_required' ); }
+        $permission = ( $op['permission'] )( $input );
+        if ( true !== $permission ) {
+            $error = is_wp_error( $permission ) ? $permission : self::error( 'native_permission_required' );
+            if ( 'maintenance' === $op['scope'] ) {
+                if ( 'miraqlum_plugin_lifecycle_transition_invalid' === $error->get_error_code() ) { $reason = 'invalid_transition'; }
+                elseif ( 403 === ( $error->get_error_data()['status'] ?? null ) ) { $reason = 'native_permission'; }
+            }
+            return $error;
+        }
         self::$frame = array( 'generation' => $s['generation'], 'scope' => $op['scope'] );
         $current = self::before_effect();
-        if ( is_wp_error( $current ) ) { return $current; }
+        if ( is_wp_error( $current ) ) { $reason = 'grant_denied'; return $current; }
         if ( $op['write'] ) {
             if ( ! is_string( $e['operation_id'] ?? null ) || ! preg_match( '/^[0-9a-f]{64}$/D', $e['operation_id'] ) ) { return self::error( 'operation_required', 400 ); }
             $marker = self::PREFIX . hash( 'sha256', $s['generation'] . $e['operation_id'] );
@@ -351,6 +435,12 @@ final class Authority {
             if ( 'plugin' === $family && $upgrader instanceof \Plugin_Upgrader ) {
                 if ( isset( $input['plugin'] ) ) {
                     $entry = trailingslashit( $source ) . basename( $input['plugin'] );
+                } elseif ( ! empty( $input['expected_value']['installed'] ) ) {
+                    $plugin = $upgrader->skin->options['plugin'] ?? '';
+                    if ( ! is_string( $plugin ) || dirname( $plugin ) !== $slug || is_link( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+                        return self::error( 'unexpected_package_directory', 409 );
+                    }
+                    $entry = trailingslashit( $source ) . basename( $plugin );
                 } else {
                     // This is a new installation. Bind the actual package entry point before Core copies it.
                     $entries = array_filter( glob( trailingslashit( $source ) . '*.php' ) ?: array(), static function ( $path ) {

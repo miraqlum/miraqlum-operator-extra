@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MiraQlum Operator Extra 1.1.2\n"
+"Project-Id-Version: MiraQlum Operator Extra 1.1.3\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -88,8 +88,8 @@ msgstr "Telepítéskor add meg a WordPress.org-on jelenleg elérhető pontos ver
 msgid "Install plugins and themes from WordPress.org, apply available updates, or remove items you no longer use."
 msgstr "Telepíthet bővítményeket és sablonokat a WordPress.org-ról, elvégezheti az elérhető frissítéseket, és eltávolíthatja, amit már nem használsz."
 
-msgid "Installs the current official WordPress.org plugin release or removes an exact inactive plugin. Checks the expected state and native permissions."
-msgstr "Telepíti a bővítmény aktuális hivatalos WordPress.org-kiadását, vagy törli a megadott kikapcsolt bővítményt. Ellenőrzi a kiinduló állapotot és a WordPress-jogosultságokat."
+msgid "Installs or updates a plugin to the current WordPress.org release, keeping its activation state on update. Can also remove an inactive plugin."
+msgstr "Telepíti a bővítmény aktuális WordPress.org-kiadását, vagy erre a verzióra frissíti a bővítményt. Frissítéskor megőrzi a bekapcsolt vagy kikapcsolt állapotot. Kikapcsolt bővítményt is tud törölni."
 
 msgid "Installs, updates, activates or removes one exact WordPress.org theme. The active theme and its parent cannot be removed."
 msgstr "Telepíti, frissíti, bekapcsolja vagy törli a megadott WordPress.org-sablont. Az aktív sablon és annak szülősablonja védett a törléssel szemben."
@@ -185,8 +185,8 @@ msgstr "Használatra kész"
 msgid "Remove all Extra permissions"
 msgstr "Az Extra összes engedélyének visszavonása"
 
-msgid "Resolves one exact official WordPress.org slug and returns whether it is installed, its exact version, and activation state. Use this for installed-state inspection or approved deletion."
-msgstr "A megadott hivatalos WordPress.org-azonosítóhoz lekéri a telepítés állapotát, a pontos verziót és az aktív állapotot. Telepítés ellenőrzésére vagy jóváhagyott törlés előkészítésére használható."
+msgid "Reads the installed version, activation state and current WordPress.org release for one exact plugin."
+msgstr "Megmutatja a kiválasztott bővítmény telepített verzióját, bekapcsolt vagy kikapcsolt állapotát és aktuális WordPress.org-kiadását."
 
 msgid "Resolves one exact official WordPress.org theme slug and returns its authoritative installed version and activation state."
 msgstr "A megadott hivatalos WordPress.org-azonosítóhoz lekéri a sablon ténylegesen telepített verzióját és aktív állapotát."
@@ -215,8 +215,8 @@ msgstr "Az Extra kérésének hitelesítése sikertelen. Újabb próbálkozás e
 msgid "The Extra update package could not be verified."
 msgstr "Az Extra frissítőcsomagjának ellenőrzése sikertelen."
 
-msgid "The WordPress Filesystem API is unavailable for this plugin restore."
-msgstr "A WordPress fájlrendszer-kezelő felülete nem érhető el a bővítmény visszaállításához."
+msgid "WordPress could not open the plugin files for this version change."
+msgstr "A WordPress nem tudta megnyitni a bővítmény fájljait a verzióváltáshoz."
 
 msgid "The WordPress Filesystem API is unavailable for this plugin update."
 msgstr "A WordPress fájlrendszer-kezelő felülete nem érhető el a bővítmény frissítéséhez."
@@ -242,8 +242,8 @@ msgstr "Az aktív MiraQlum Connector nem törölheti önmagát."
 msgid "The active MiraQlum Connector cannot maintain itself through its own request."
 msgstr "Az aktív MiraQlum Connector saját kérésen keresztül nem végezhet karbantartást önmagán."
 
-msgid "The approved older version is not available from the verified WordPress.org release history."
-msgstr "A jóváhagyott régebbi verzió nem található a WordPress.org ellenőrzött kiadásai között."
+msgid "WordPress.org could not confirm the approved plugin release."
+msgstr "A WordPress.org nem igazolta a bővítmény jóváhagyott kiadását."
 
 msgid "The authoritative WordPress update offer does not match the approved target version."
 msgstr "A WordPress aktuális frissítési ajánlata eltér a jóváhagyott célverziótól."
@@ -371,8 +371,8 @@ msgstr "Adott bővítmény állapotának módosítása"
 msgid "Updates one installed plugin to the exact currently offered newer WordPress version, restores one exact older official WordPress.org release, and/or changes activation status with an exact precondition."
 msgstr "Frissíti a telepített bővítményt a WordPress által felajánlott pontos újabb verzióra, visszaállítja a megadott korábbi hivatalos WordPress.org-verziót, illetve módosítja az aktív állapotot. Minden művelet a várt kiinduló állapothoz kötött."
 
-msgid "Use the exact plugin-state Ability for updates and activation changes."
-msgstr "Frissítéshez és az aktív állapot módosításához használd az adott bővítmény állapotát kezelő műveletet."
+msgid "An installed plugin can be updated here only to the current WordPress.org release while keeping its activation state."
+msgstr "A telepített bővítmény itt az aktuális WordPress.org-kiadásra frissíthető. A bekapcsolt vagy kikapcsolt állapotát a frissítés megőrzi."
 
 msgid "Uses the installed native frontend-code storage. Changes require exact approved code, placement and current state. The storage provider continues to render the result without MiraQlum."
 msgstr "A weboldal kódját a már telepített bővítmény tárolja. A módosításhoz szükség van a pontos, jóváhagyott kódra, az elhelyezésre és a jelenlegi állapotra. A bővítmény a MiraQlum eltávolítása után is megjeleníti az eredményt."
@@ -398,8 +398,8 @@ msgstr "A WordPress nem igazolta a bővítmény telepítését."
 msgid "WordPress did not confirm the plugin update."
 msgstr "A WordPress nem igazolta a bővítmény frissítését."
 
-msgid "WordPress did not confirm the plugin version restore."
-msgstr "A WordPress nem igazolta a korábbi bővítményverzió visszaállítását."
+msgid "WordPress did not confirm the plugin version change."
+msgstr "A WordPress nem igazolta a bővítmény verzióváltását."
 
 msgid "WordPress did not confirm the theme installation."
 msgstr "A WordPress nem igazolta a sablon telepítését."

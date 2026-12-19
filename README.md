@@ -6,7 +6,7 @@
 
 MiraQlum Operator Extra is a free add-on for [MiraQlum Operator on WordPress.org](https://wordpress.org/plugins/miraqlum-operator/). It gives your connected AI permission to help with WordPress plugin and theme maintenance, website code and external services. You choose the tasks in WordPress and continue in the same AI conversation.
 
-**[Download the installable ZIP for 1.1.2](https://github.com/miraqlum/miraqlum-operator-extra/releases/download/v1.1.2/miraqlum-operator-extra-1.1.2.zip)** · [Latest release](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest) · [MiraQlum Operator website](https://operator.miraqlum.com/)
+**[Download the latest installable ZIP](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest/download/miraqlum-operator-extra.zip)** · [Latest release](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest) · [MiraQlum Operator website](https://operator.miraqlum.com/)
 
 ## What can I ask my AI to do?
 
@@ -17,7 +17,7 @@ MiraQlum Operator Extra is a free add-on for [MiraQlum Operator on WordPress.org
 
 Use a single-site WordPress installation with WordPress 6.9 or later and PHP 8.1 or later. First activate [MiraQlum Operator](https://wordpress.org/plugins/miraqlum-operator/) and connect the site. Extra uses that existing WordPress MCP connection, including when you use Operator through ChatGPT or Claude.
 
-1. Download the **miraqlum-operator-extra-1.1.2.zip** release asset from the link above.
+1. Download the **miraqlum-operator-extra.zip** release asset from the link above.
 2. In your WordPress dashboard, open **Plugins → Add Plugin → Upload Plugin**. Select the ZIP, install it, then click **Activate Plugin**.
 3. On the Extra settings page, select what your AI may do and click **Save permissions**. You can reopen this page under **MiraQlum → Extra** or through **Settings** on the plugin’s row.
 4. Continue in your existing AI conversation. Ask for the task and review the proposed change when prompted.

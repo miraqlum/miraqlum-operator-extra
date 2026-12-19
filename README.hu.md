@@ -6,7 +6,7 @@
 
 A MiraQlum Operator Extra a [MiraQlum Operator](https://wordpress.org/plugins/miraqlum-operator/) ingyenes kiegészítője. A már csatlakoztatott AI-ra bízhatod bővítményeid és sablonjaid karbantartását, valamint kódok és külső szolgáltatások beillesztését. A WordPressben választod ki az engedélyezett feladatokat, utána a megszokott AI-beszélgetésben folytathatod a munkát.
 
-**[Az 1.1.2-es telepítő ZIP letöltése](https://github.com/miraqlum/miraqlum-operator-extra/releases/download/v1.1.2/miraqlum-operator-extra-1.1.2.zip)** · [Legújabb kiadás](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest) · [A MiraQlum Operator weboldala](https://operator.miraqlum.com/)
+**[A legújabb telepítő ZIP letöltése](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest/download/miraqlum-operator-extra.zip)** · [Legújabb kiadás](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest) · [A MiraQlum Operator weboldala](https://operator.miraqlum.com/)
 
 ## Mit kérhetek az AI-tól?
 
@@ -17,7 +17,7 @@ A MiraQlum Operator Extra a [MiraQlum Operator](https://wordpress.org/plugins/mi
 
 Az Extrához önálló WordPress-telepítés, legalább WordPress 6.9 és PHP 8.1 szükséges. Először kapcsold be a [MiraQlum Operatort](https://wordpress.org/plugins/miraqlum-operator/), és csatlakoztasd a webhelyet. Az Extra a meglévő WordPress MCP-kapcsolatot használja, akkor is, ha a ChatGPT-ben vagy a Claude-ban dolgozol.
 
-1. Töltsd le a fenti hivatkozásról a **miraqlum-operator-extra-1.1.2.zip** telepítőt.
+1. Töltsd le a fenti hivatkozásról a **miraqlum-operator-extra.zip** telepítőt.
 2. A WordPressben nyisd meg a **Bővítmények → Új hozzáadása → Bővítmény feltöltése** menüpontot. Válaszd ki a ZIP-et, telepítsd, majd kattints a **Bekapcsolás** gombra.
 3. Az Extra oldalán jelöld be a kívánt feladatokat, majd kattints az **Engedélyek mentése** gombra. Az oldalt később a **MiraQlum → Extra** menüpontban vagy a Bővítmények listájában az Extra **Beállítások** hivatkozásával éred el.
 4. Folytasd a meglévő AI-beszélgetésben. Add meg a feladatot, és nézd át a javasolt változtatást, amikor az AI jóváhagyást kér.

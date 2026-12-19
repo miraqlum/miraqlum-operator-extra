@@ -1,5 +1,5 @@
 === MiraQlum Operator Extra ===
-Version: 1.1.2
+Version: 1.1.3
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -24,7 +24,7 @@ Latest Extra release: https://github.com/miraqlum/miraqlum-operator-extra/releas
 Use a single-site WordPress installation with WordPress 6.9 or later and PHP 8.1 or later.
 
 1. Install MiraQlum Operator from WordPress.org, activate it, and connect your site.
-2. Download the installable ZIP from the official GitHub release. The 1.1.2 asset is https://github.com/miraqlum/miraqlum-operator-extra/releases/download/v1.1.2/miraqlum-operator-extra-1.1.2.zip
+2. Download the installable ZIP from the latest official GitHub release at https://github.com/miraqlum/miraqlum-operator-extra/releases/latest
 3. In Plugins > Add Plugin > Upload Plugin, select the ZIP, install it, then click Activate Plugin.
 4. Choose tasks in MiraQlum > Extra and save your permissions. You can also find Settings on Extra's row in the Plugins list.
 5. Continue in your existing AI conversation. Ask for the task and review the proposed change when prompted.
@@ -50,6 +50,10 @@ Az Extra a MiraQlum Operator ingyenes kiegészítője. A WordPressben választha
 Részletes magyar leírás: https://github.com/miraqlum/miraqlum-operator-extra/blob/main/README.hu.md
 
 == Changelog ==
+
+= 1.1.3 =
+* Update an installed plugin to the current verified WordPress.org release while retaining its activation state.
+* Report the cause when a requested software change is refused before execution.
 
 = 1.1.2 =
 * First public release. Includes locally approved plugin and theme maintenance, website code and service integrations, and English and Hungarian settings.

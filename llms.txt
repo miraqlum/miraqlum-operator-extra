@@ -1,0 +1,11 @@
+# MiraQlum Operator Extra
+
+> Optional, free WordPress add-on for MiraQlum Operator. The site owner chooses local permissions and continues using the existing AI connection.
+
+Extra supports plugin and theme maintenance, including supported version changes. Updating an installed plugin to the current WordPress.org release preserves its activation state. Website-code placement requires a compatible plugin and local permission. Read the current site state and available capabilities before proposing a change.
+
+- [Latest installable ZIP](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest/download/miraqlum-operator-extra.zip)
+- [Current stable release and versioned assets](https://github.com/miraqlum/miraqlum-operator-extra/releases/latest)
+- [English installation guide](https://github.com/miraqlum/miraqlum-operator-extra#installation)
+- [Magyar telepítési útmutató](https://github.com/miraqlum/miraqlum-operator-extra/blob/main/README.hu.md#telepítés)
+- [MiraQlum Operator on WordPress.org](https://wordpress.org/plugins/miraqlum-operator/)
