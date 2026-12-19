@@ -1,0 +1,32 @@
+{
+  "read": "wpcode/get-headers-footers",
+  "update": "wpcode/update-headers-footers",
+  "list_snippets": "wpcode/list-snippets",
+  "read_snippet": "wpcode/get-snippet",
+  "table": {
+    "target": "google-tag-manager-container",
+    "read": "gtm4wp/get-settings",
+    "write": "gtm4wp/update-settings",
+    "observe": "gtm4wp/get-status",
+    "field": "gtm-containers",
+    "id": "id",
+    "rows": "containers",
+    "enabled": "container_code_output",
+    "protected": "hardcoded",
+    "id_pattern": "GTM-[A-Z0-9]{1,60}"
+  },
+  "tags": {
+    "google-site-verification": {
+      "placements": ["header"],
+      "id_pattern": "[A-Za-z0-9_-]{1,160}",
+      "signature": "google-site-verification",
+      "template": "<meta name=\"google-site-verification\" content=\"{id}\">"
+    },
+    "leadconnector-chat-widget": {
+      "placements": ["header", "body", "footer"],
+      "id_pattern": "[A-Za-z0-9_-]{8,64}",
+      "signature": "widgets.leadconnectorhq.com/loader.js",
+      "template": "<script src=\"https://widgets.leadconnectorhq.com/loader.js\" data-resources-url=\"https://widgets.leadconnectorhq.com/chat-widget/loader.js\" data-widget-id=\"{id}\"></script>"
+    }
+  }
+}

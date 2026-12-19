@@ -1,0 +1,31 @@
+name: Verify stable release and update WordPress feed
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: extra-stable-feed
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'miraqlum/miraqlum-operator-extra' && (github.event_name == 'workflow_dispatch' || (!github.event.release.prerelease && !github.event.release.draft))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact published package and refresh the update feed
+        run: python3 -I tools/release.py "$RELEASE_TAG"

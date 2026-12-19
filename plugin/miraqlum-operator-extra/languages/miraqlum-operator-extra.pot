@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MiraQlum Operator Extra 1.1.2\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "A dependency declared by the installed plugin must be installed and active before activation."
+msgstr ""
+
+msgid "Add code and external services"
+msgstr ""
+
+msgid "All Extra permissions have been removed from this site."
+msgstr ""
+
+msgid "An active WordPress theme can only be replaced by activating another exact theme."
+msgstr ""
+
+msgid "An active plugin cannot be deleted."
+msgstr ""
+
+msgid "An exact WordPress.org plugin slug is required."
+msgstr ""
+
+msgid "An exact WordPress.org theme slug is required."
+msgstr ""
+
+msgid "An exact plugin basename is required."
+msgstr ""
+
+msgid "Change an approved code placement"
+msgstr ""
+
+msgid "Change one supported marketing integration using its public identifier and expected current state. Review consent requirements before enabling a widget or container."
+msgstr ""
+
+msgid "Choose at least one task for your AI."
+msgstr ""
+
+msgid "Confirmation unavailable"
+msgstr ""
+
+msgid "Connect Operator first"
+msgstr ""
+
+msgid "Continue in your existing AI conversation. Review the first task there when prompted."
+msgstr ""
+
+msgid "Exact plugin, expected state, and desired state are required."
+msgstr ""
+
+msgid "Exact slug, expected state, and desired state are required."
+msgstr ""
+
+msgid "Extra"
+msgstr ""
+
+msgid "Extra could not admit this request. Inspect the current capability, input and local permissions."
+msgstr ""
+
+msgid "Extra currently supports individual WordPress sites. It cannot manage a multisite network."
+msgstr ""
+
+msgid "Extra needs the existing Operator connection on this WordPress site. Review its current connection status."
+msgstr ""
+
+msgid "For example, add a tracking tag, pixel, chatbot or site verification code. Your AI checks what this site can use for the task you request."
+msgstr ""
+
+msgid "Free add-on for MiraQlum Operator: supported WordPress plugin and theme maintenance, website code and service integrations, with your permission."
+msgstr ""
+
+msgid "Get MiraQlum Operator on WordPress.org"
+msgstr ""
+
+msgid "Inspect native code placements"
+msgstr ""
+
+msgid "Install and activate MiraQlum Operator, then connect this site."
+msgstr ""
+
+msgid "Install must target the exact current WordPress.org version and an explicit activation state."
+msgstr ""
+
+msgid "Install plugins and themes from WordPress.org, apply available updates, or remove items you no longer use."
+msgstr ""
+
+msgid "Installs the current official WordPress.org plugin release or removes an exact inactive plugin. Checks the expected state and native permissions."
+msgstr ""
+
+msgid "Installs, updates, activates or removes one exact WordPress.org theme. The active theme and its parent cannot be removed."
+msgstr ""
+
+msgid "Local administrator permission is required."
+msgstr ""
+
+msgid "Manage plugins and themes"
+msgstr ""
+
+msgid "MiraQlum Operator Extra"
+msgstr ""
+
+msgid "More than one installed plugin matches the WordPress.org slug."
+msgstr ""
+
+msgid "Native theme update permission is required."
+msgstr ""
+
+msgid "Network-active plugin maintenance requires an explicit network-scoped contract."
+msgstr ""
+
+msgid "No exact trusted native update offer matches this installed theme and version."
+msgstr ""
+
+msgid "No permissions selected"
+msgstr ""
+
+msgid "Only a local WordPress administrator can change Extra permissions."
+msgstr ""
+
+msgid "Only an exact inactive plugin can be deleted. Deactivate it in a separately verified lifecycle step first."
+msgstr ""
+
+msgid "Only approve code you trust. It runs in your visitors’ browsers."
+msgstr ""
+
+msgid "Only the exact currently offered newer plugin version can be installed."
+msgstr ""
+
+msgid "Open Operator connection"
+msgstr ""
+
+msgid "Open Plugins"
+msgstr ""
+
+msgid "Open the Operator connection on this site, then return here to choose tasks."
+msgstr ""
+
+msgid "Permissions need attention"
+msgstr ""
+
+msgid "Permissions saved"
+msgstr ""
+
+msgid "Plugin lifecycle changes are not enabled for multisite installations."
+msgstr ""
+
+msgid "Plugin maintenance is not enabled for multisite installations."
+msgstr ""
+
+msgid "Plugin states must be objects."
+msgstr ""
+
+#, php-format
+msgid "Plugin version v%s"
+msgstr ""
+
+msgid "Read WordPress.org plugin lifecycle state"
+msgstr ""
+
+msgid "Read WordPress.org theme lifecycle state"
+msgstr ""
+
+msgid "Read a code placement"
+msgstr ""
+
+msgid "Read a marketing integration"
+msgstr ""
+
+msgid "Read exact plugin state"
+msgstr ""
+
+msgid "Read the placement and public identifier of one supported integration."
+msgstr ""
+
+msgid "Reads the current public frontend source from one installed native storage provider. Use it to identify an existing exact fragment, preserve unrelated code and check duplicate placements."
+msgstr ""
+
+msgid "Ready to use"
+msgstr ""
+
+msgid "Remove all Extra permissions"
+msgstr ""
+
+msgid "Resolves one exact official WordPress.org slug and returns whether it is installed, its exact version, and activation state. Use this for installed-state inspection or approved deletion."
+msgstr ""
+
+msgid "Resolves one exact official WordPress.org theme slug and returns its authoritative installed version and activation state."
+msgstr ""
+
+msgid "Returns the installed version and activation status for one exact plugin basename."
+msgstr ""
+
+msgid "Review your choices and save again to use them with the current Operator connection."
+msgstr ""
+
+msgid "Save permissions"
+msgstr ""
+
+msgid "Select the tasks you want to allow on this site."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Single-site WordPress required"
+msgstr ""
+
+msgid "The Extra request could not be authenticated. Inspect the Extra connection before retrying; this does not establish a problem with the base connection."
+msgstr ""
+
+msgid "The Extra update package could not be verified."
+msgstr ""
+
+msgid "The WordPress Filesystem API is unavailable for this plugin restore."
+msgstr ""
+
+msgid "The WordPress Filesystem API is unavailable for this plugin update."
+msgstr ""
+
+msgid "The WordPress user who granted Extra access does not have the native permission required for this operation."
+msgstr ""
+
+msgid "The WordPress.org package URL is not canonical."
+msgstr ""
+
+msgid "The WordPress.org plugin slug is invalid."
+msgstr ""
+
+msgid "The WordPress.org theme package URL is not canonical."
+msgstr ""
+
+msgid "The WordPress.org theme slug is invalid."
+msgstr ""
+
+msgid "The active MiraQlum Connector cannot delete itself."
+msgstr ""
+
+msgid "The active MiraQlum Connector cannot maintain itself through its own request."
+msgstr ""
+
+msgid "The approved older version is not available from the verified WordPress.org release history."
+msgstr ""
+
+msgid "The authoritative WordPress update offer does not match the approved target version."
+msgstr ""
+
+msgid "The desired plugin lifecycle state is invalid or stale."
+msgstr ""
+
+msgid "The desired plugin version or status is invalid."
+msgstr ""
+
+msgid "The desired theme lifecycle state is invalid or stale."
+msgstr ""
+
+msgid "The exact plugin is not installed."
+msgstr ""
+
+msgid "The installed plugin cannot be bound unambiguously to a WordPress.org slug."
+msgstr ""
+
+msgid "The installed plugin could not be resolved after installation."
+msgstr ""
+
+msgid "The installed plugin declares a non-WordPress.org update identity."
+msgstr ""
+
+msgid "The installed plugin version does not match the approved WordPress.org release."
+msgstr ""
+
+msgid "The installed theme or native update permission changed."
+msgstr ""
+
+msgid "The installed version is not present in the verified WordPress.org release history."
+msgstr ""
+
+msgid "The local Extra permission changed. No further Extra step may start with the previous permission."
+msgstr ""
+
+msgid "The local Operator connection used by Extra is no longer active. Review its local status."
+msgstr ""
+
+msgid "The local connection state changed or could not be saved. Read the current Connection status and retry the intended action."
+msgstr ""
+
+msgid "The native operation did not return a conclusive result. Read the current WordPress state before deciding how to continue."
+msgstr ""
+
+msgid "The native theme update result requires independent readback."
+msgstr ""
+
+msgid "The plugin basename is invalid."
+msgstr ""
+
+msgid "The plugin has active dependents and cannot be deactivated safely."
+msgstr ""
+
+msgid "The plugin lifecycle state changed after planning."
+msgstr ""
+
+msgid "The plugin state changed after planning."
+msgstr ""
+
+msgid "The provider could not confirm the requested integration state. Inspect the provider before retrying."
+msgstr ""
+
+msgid "The requested code placement could not be verified. Read its current state before continuing."
+msgstr ""
+
+msgid "The theme lifecycle state changed after planning."
+msgstr ""
+
+msgid "Theme lifecycle changes are not enabled for multisite installations."
+msgstr ""
+
+msgid "This Extra connection request is expired, already used or does not match this site. Start a fresh request in the Extra settings."
+msgstr ""
+
+msgid "This Extra request does not match the current site, version or local permission. Read the current Extra status and prepare a fresh plan."
+msgstr ""
+
+msgid "This account cannot activate plugins."
+msgstr ""
+
+msgid "This account cannot activate themes."
+msgstr ""
+
+msgid "This account cannot change plugin activation."
+msgstr ""
+
+msgid "This account cannot delete plugins."
+msgstr ""
+
+msgid "This account cannot install plugins."
+msgstr ""
+
+msgid "This account cannot install themes."
+msgstr ""
+
+msgid "This account cannot update plugins."
+msgstr ""
+
+msgid "This operation is outside the available, locally granted Extra permissions. Inspect the current capabilities; reinstalling Extra does not grant permission."
+msgstr ""
+
+msgid "This operation was already dispatched. Read its native result before attempting another write."
+msgstr ""
+
+msgid "This permission now covers more tasks. Select it again if you want to allow them."
+msgstr ""
+
+msgid "To remove a permission, clear its checkbox and save."
+msgstr ""
+
+msgid "Update WordPress.org plugin lifecycle"
+msgstr ""
+
+msgid "Update WordPress.org theme lifecycle"
+msgstr ""
+
+msgid "Update a marketing integration"
+msgstr ""
+
+msgid "Update exact plugin state"
+msgstr ""
+
+msgid "Updates one installed plugin to the exact currently offered newer WordPress version, restores one exact older official WordPress.org release, and/or changes activation status with an exact precondition."
+msgstr ""
+
+msgid "Use the exact plugin-state Ability for updates and activation changes."
+msgstr ""
+
+msgid "Uses the installed native frontend-code storage. Changes require exact approved code, placement and current state. The storage provider continues to render the result without MiraQlum."
+msgstr ""
+
+msgid "Waiting for confirmation"
+msgstr ""
+
+msgid "What can your AI do for you?"
+msgstr ""
+
+msgid "WordPress could not save this change. Review the current permissions below and try again."
+msgstr ""
+
+msgid "WordPress did not confirm plugin deactivation."
+msgstr ""
+
+msgid "WordPress did not confirm plugin deletion."
+msgstr ""
+
+msgid "WordPress did not confirm the plugin installation."
+msgstr ""
+
+msgid "WordPress did not confirm the plugin update."
+msgstr ""
+
+msgid "WordPress did not confirm the plugin version restore."
+msgstr ""
+
+msgid "WordPress did not confirm the theme installation."
+msgstr ""
+
+msgid "WordPress.org did not return an exact plugin identity."
+msgstr ""
+
+msgid "WordPress.org did not return an exact release history for the installed plugin."
+msgstr ""
+
+msgid "WordPress.org did not return an exact theme identity."
+msgstr ""
+
+msgid "Your choices are saved on this site. Check the Operator connection, then save again."
+msgstr ""
+
+msgid "Your choices are saved on this site. Save again to check whether they are ready to use."
+msgstr ""
+
+msgid "Your permission is active. Describe the task in your AI conversation so it can check suitable options for this site."
+msgstr ""
+
+msgid "Your permissions are active. Ask for a task in your existing AI conversation."
+msgstr ""

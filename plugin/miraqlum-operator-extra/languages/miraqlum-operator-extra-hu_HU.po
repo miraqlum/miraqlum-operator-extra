@@ -1,0 +1,426 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MiraQlum Operator Extra 1.1.2\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A dependency declared by the installed plugin must be installed and active before activation."
+msgstr "Bekapcsolás előtt telepítsd és kapcsold be a bővítmény által megkövetelt bővítményeket."
+
+msgid "Add code and external services"
+msgstr "Kódok és külső szolgáltatások beillesztése"
+
+msgid "All Extra permissions have been removed from this site."
+msgstr "Ezen a webhelyen az Extra összes engedélyét visszavontad."
+
+msgid "An active WordPress theme can only be replaced by activating another exact theme."
+msgstr "Az aktív sablon cseréjéhez válaszd ki és kapcsold be az új sablont."
+
+msgid "An active plugin cannot be deleted."
+msgstr "Aktív bővítményt nem lehet törölni."
+
+msgid "An exact WordPress.org plugin slug is required."
+msgstr "Add meg a bővítmény pontos WordPress.org-azonosítóját."
+
+msgid "An exact WordPress.org theme slug is required."
+msgstr "Add meg a sablon pontos WordPress.org-azonosítóját."
+
+msgid "An exact plugin basename is required."
+msgstr "Add meg a bővítmény főfájljának pontos relatív útvonalát."
+
+msgid "Change an approved code placement"
+msgstr "Jóváhagyott kód elhelyezésének módosítása"
+
+msgid "Change one supported marketing integration using its public identifier and expected current state. Review consent requirements before enabling a widget or container."
+msgstr "Egy támogatott marketingintegrációt módosít a nyilvános azonosító és a várt jelenlegi állapot alapján. Csevegőmodul vagy konténer engedélyezése előtt ellenőrizd a hozzájárulási feltételeket."
+
+msgid "Choose at least one task for your AI."
+msgstr "Jelölj be legalább egy feladatot, amelyet az AI-ra bíznál."
+
+msgid "Confirmation unavailable"
+msgstr "Az engedélyek megerősítése nem sikerült"
+
+msgid "Connect Operator first"
+msgstr "Először csatlakoztasd az Operatort"
+
+msgid "Continue in your existing AI conversation. Review the first task there when prompted."
+msgstr "Folytasd a meglévő AI-beszélgetésben. Az első feladatot ott tudod áttekinteni és jóváhagyni."
+
+msgid "Exact plugin, expected state, and desired state are required."
+msgstr "Add meg a bővítményt, a várt jelenlegi állapotot és a kívánt új állapotot."
+
+msgid "Exact slug, expected state, and desired state are required."
+msgstr "Add meg a pontos azonosítót, a várt jelenlegi állapotot és a kívánt új állapotot."
+
+msgid "Extra"
+msgstr "Extra"
+
+msgid "Extra could not admit this request. Inspect the current capability, input and local permissions."
+msgstr "Az Extra nem tudta elfogadni a kérést. Ellenőrizd az elérhető műveletet, a megadott adatokat és a helyi jogosultságokat."
+
+msgid "Extra currently supports individual WordPress sites. It cannot manage a multisite network."
+msgstr "Az Extra jelenleg önálló WordPress-webhelyeken használható. A multisite hálózatokat még nem támogatja."
+
+msgid "Extra needs the existing Operator connection on this WordPress site. Review its current connection status."
+msgstr "Az Extra az ezen a WordPress-webhelyen beállított Operator-kapcsolatot használja. Ellenőrizd a kapcsolat állapotát."
+
+msgid "For example, add a tracking tag, pixel, chatbot or site verification code. Your AI checks what this site can use for the task you request."
+msgstr "Kérhetsz például mérőkódot, pixelt, chatbotot vagy webhely-ellenőrző kódot. Az AI a kérésed alapján megnézi, milyen megoldás érhető el ezen a webhelyen."
+
+msgid "Free add-on for MiraQlum Operator: supported WordPress plugin and theme maintenance, website code and service integrations, with your permission."
+msgstr "A MiraQlum Operator ingyenes kiegészítője. Az engedélyeddel az AI karbantarthatja a támogatott bővítményeket és sablonokat, valamint kódokat és külső szolgáltatásokat illeszthet a webhelyedbe."
+
+msgid "Get MiraQlum Operator on WordPress.org"
+msgstr "A MiraQlum Operator letöltése a WordPress.org-ról"
+
+msgid "Inspect native code placements"
+msgstr "A kódok jelenlegi elhelyezésének megtekintése"
+
+msgid "Install and activate MiraQlum Operator, then connect this site."
+msgstr "Telepítsd és kapcsold be a MiraQlum Operatort, majd csatlakoztasd a webhelyet."
+
+msgid "Install must target the exact current WordPress.org version and an explicit activation state."
+msgstr "Telepítéskor add meg a WordPress.org-on jelenleg elérhető pontos verziót, és azt is, hogy bekapcsoljuk-e."
+
+msgid "Install plugins and themes from WordPress.org, apply available updates, or remove items you no longer use."
+msgstr "Telepíthet bővítményeket és sablonokat a WordPress.org-ról, elvégezheti az elérhető frissítéseket, és eltávolíthatja, amit már nem használsz."
+
+msgid "Installs the current official WordPress.org plugin release or removes an exact inactive plugin. Checks the expected state and native permissions."
+msgstr "Telepíti a bővítmény aktuális hivatalos WordPress.org-kiadását, vagy törli a megadott kikapcsolt bővítményt. Ellenőrzi a kiinduló állapotot és a WordPress-jogosultságokat."
+
+msgid "Installs, updates, activates or removes one exact WordPress.org theme. The active theme and its parent cannot be removed."
+msgstr "Telepíti, frissíti, bekapcsolja vagy törli a megadott WordPress.org-sablont. Az aktív sablon és annak szülősablonja védett a törléssel szemben."
+
+msgid "Local administrator permission is required."
+msgstr "Ehhez a webhelyen adminisztrátori jogosultság szükséges."
+
+msgid "Manage plugins and themes"
+msgstr "Bővítmények és sablonok kezelése"
+
+msgid "MiraQlum Operator Extra"
+msgstr "MiraQlum Operator Extra"
+
+msgid "More than one installed plugin matches the WordPress.org slug."
+msgstr "A WordPress.org-azonosítóhoz több telepített bővítmény is illik."
+
+msgid "Native theme update permission is required."
+msgstr "A művelethez a WordPressben sablonfrissítési jogosultság szükséges."
+
+msgid "Network-active plugin maintenance requires an explicit network-scoped contract."
+msgstr "A teljes hálózatban aktív bővítmény karbantartásához külön hálózati felhatalmazás szükséges."
+
+msgid "No exact trusted native update offer matches this installed theme and version."
+msgstr "Ehhez a telepített sablonhoz és verzióhoz nincs egyező, megbízható WordPress-frissítési ajánlat."
+
+msgid "No permissions selected"
+msgstr "Még nincs engedélyezett feladat"
+
+msgid "Only a local WordPress administrator can change Extra permissions."
+msgstr "Az Extra jogosultságait a webhely WordPress-adminisztrátora módosíthatja."
+
+msgid "Only an exact inactive plugin can be deleted. Deactivate it in a separately verified lifecycle step first."
+msgstr "Csak kikapcsolt bővítményt lehet törölni. Előbb kapcsold ki külön műveletben, és ellenőrizd az eredményt."
+
+msgid "Only approve code you trust. It runs in your visitors’ browsers."
+msgstr "Csak olyan kódot hagyj jóvá, amelyben megbízol. A látogatóid böngészőjében fog futni."
+
+msgid "Only the exact currently offered newer plugin version can be installed."
+msgstr "Csak a most felajánlott újabb bővítményverzió telepíthető."
+
+msgid "Open Operator connection"
+msgstr "Az Operator kapcsolati beállításai"
+
+msgid "Open Plugins"
+msgstr "Bővítmények megnyitása"
+
+msgid "Open the Operator connection on this site, then return here to choose tasks."
+msgstr "Nyisd meg az Operator kapcsolati beállításait. A csatlakozás után itt választhatod ki a feladatokat."
+
+msgid "Permissions need attention"
+msgstr "Az engedélyeket újra meg kell erősíteni"
+
+msgid "Permissions saved"
+msgstr "Engedélyek mentve"
+
+msgid "Plugin lifecycle changes are not enabled for multisite installations."
+msgstr "Webhelyhálózatban a bővítmények életciklusának módosítása nincs engedélyezve."
+
+msgid "Plugin maintenance is not enabled for multisite installations."
+msgstr "Webhelyhálózatban a bővítmények karbantartása nincs engedélyezve."
+
+msgid "Plugin states must be objects."
+msgstr "A bővítményállapotokat objektumként kell megadni."
+
+#, php-format
+msgid "Plugin version v%s"
+msgstr "A bővítmény verziója: %s"
+
+msgid "Read WordPress.org plugin lifecycle state"
+msgstr "WordPress.org-bővítmény telepítési állapotának lekérdezése"
+
+msgid "Read WordPress.org theme lifecycle state"
+msgstr "WordPress.org-sablon telepítési állapotának lekérdezése"
+
+msgid "Read a code placement"
+msgstr "Egy kód elhelyezésének lekérdezése"
+
+msgid "Read a marketing integration"
+msgstr "Marketingintegráció lekérdezése"
+
+msgid "Read exact plugin state"
+msgstr "Adott bővítmény állapotának lekérdezése"
+
+msgid "Read the placement and public identifier of one supported integration."
+msgstr "Lekéri a támogatott integráció elhelyezését és nyilvános azonosítóját."
+
+msgid "Reads the current public frontend source from one installed native storage provider. Use it to identify an existing exact fragment, preserve unrelated code and check duplicate placements."
+msgstr "Kiolvassa a nyilvános weboldalhoz mentett kódot a telepített bővítményből. Így pontosan azonosítható a keresett részlet, felismerhető a többször beillesztett kód, és megőrizhetők a többi feladathoz tartozó kódrészletek."
+
+msgid "Ready to use"
+msgstr "Használatra kész"
+
+msgid "Remove all Extra permissions"
+msgstr "Az Extra összes engedélyének visszavonása"
+
+msgid "Resolves one exact official WordPress.org slug and returns whether it is installed, its exact version, and activation state. Use this for installed-state inspection or approved deletion."
+msgstr "A megadott hivatalos WordPress.org-azonosítóhoz lekéri a telepítés állapotát, a pontos verziót és az aktív állapotot. Telepítés ellenőrzésére vagy jóváhagyott törlés előkészítésére használható."
+
+msgid "Resolves one exact official WordPress.org theme slug and returns its authoritative installed version and activation state."
+msgstr "A megadott hivatalos WordPress.org-azonosítóhoz lekéri a sablon ténylegesen telepített verzióját és aktív állapotát."
+
+msgid "Returns the installed version and activation status for one exact plugin basename."
+msgstr "A főfájl relatív útvonala alapján lekéri a bővítmény telepített verzióját és aktív állapotát."
+
+msgid "Review your choices and save again to use them with the current Operator connection."
+msgstr "Nézd át a bejelölt feladatokat, és ments újra, hogy az engedélyek a jelenlegi Operator-kapcsolattal is érvényesek legyenek."
+
+msgid "Save permissions"
+msgstr "Engedélyek mentése"
+
+msgid "Select the tasks you want to allow on this site."
+msgstr "Jelöld be, milyen feladatokat bíznál az AI-ra ezen a webhelyen."
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Single-site WordPress required"
+msgstr "Önálló WordPress-telepítés szükséges"
+
+msgid "The Extra request could not be authenticated. Inspect the Extra connection before retrying; this does not establish a problem with the base connection."
+msgstr "Az Extra kérésének hitelesítése sikertelen. Újabb próbálkozás előtt az Extra saját kapcsolatát ellenőrizd. Az Operator alapkapcsolatának állapotáról ez a hiba önmagában nem ad információt."
+
+msgid "The Extra update package could not be verified."
+msgstr "Az Extra frissítőcsomagjának ellenőrzése sikertelen."
+
+msgid "The WordPress Filesystem API is unavailable for this plugin restore."
+msgstr "A WordPress fájlrendszer-kezelő felülete nem érhető el a bővítmény visszaállításához."
+
+msgid "The WordPress Filesystem API is unavailable for this plugin update."
+msgstr "A WordPress fájlrendszer-kezelő felülete nem érhető el a bővítmény frissítéséhez."
+
+msgid "The WordPress user who granted Extra access does not have the native permission required for this operation."
+msgstr "Az Extra hozzáférését engedélyező WordPress-felhasználónak nincs jogosultsága ehhez a művelethez."
+
+msgid "The WordPress.org package URL is not canonical."
+msgstr "A csomag címe eltér a hivatalos WordPress.org-címtől."
+
+msgid "The WordPress.org plugin slug is invalid."
+msgstr "A WordPress.org-bővítményazonosító érvénytelen."
+
+msgid "The WordPress.org theme package URL is not canonical."
+msgstr "A sabloncsomag címe eltér a hivatalos WordPress.org-címtől."
+
+msgid "The WordPress.org theme slug is invalid."
+msgstr "A WordPress.org-sablonazonosító érvénytelen."
+
+msgid "The active MiraQlum Connector cannot delete itself."
+msgstr "Az aktív MiraQlum Connector nem törölheti önmagát."
+
+msgid "The active MiraQlum Connector cannot maintain itself through its own request."
+msgstr "Az aktív MiraQlum Connector saját kérésen keresztül nem végezhet karbantartást önmagán."
+
+msgid "The approved older version is not available from the verified WordPress.org release history."
+msgstr "A jóváhagyott régebbi verzió nem található a WordPress.org ellenőrzött kiadásai között."
+
+msgid "The authoritative WordPress update offer does not match the approved target version."
+msgstr "A WordPress aktuális frissítési ajánlata eltér a jóváhagyott célverziótól."
+
+msgid "The desired plugin lifecycle state is invalid or stale."
+msgstr "A bővítmény kívánt telepítési állapota érvénytelen vagy elavult."
+
+msgid "The desired plugin version or status is invalid."
+msgstr "A bővítmény kívánt verziója vagy állapota érvénytelen."
+
+msgid "The desired theme lifecycle state is invalid or stale."
+msgstr "A sablon kívánt telepítési állapota érvénytelen vagy elavult."
+
+msgid "The exact plugin is not installed."
+msgstr "A megadott bővítmény nincs telepítve."
+
+msgid "The installed plugin cannot be bound unambiguously to a WordPress.org slug."
+msgstr "A telepített bővítményhez nem rendelhető egyértelmű WordPress.org-azonosító."
+
+msgid "The installed plugin could not be resolved after installation."
+msgstr "A bővítmény a telepítés után nem azonosítható egyértelműen."
+
+msgid "The installed plugin declares a non-WordPress.org update identity."
+msgstr "A telepített bővítmény saját frissítési forrást jelöl meg a WordPress.org helyett."
+
+msgid "The installed plugin version does not match the approved WordPress.org release."
+msgstr "A telepített bővítmény verziója eltér a jóváhagyott WordPress.org-kiadástól."
+
+msgid "The installed theme or native update permission changed."
+msgstr "Megváltozott a telepített sablon vagy a sablonfrissítési jogosultság."
+
+msgid "The installed version is not present in the verified WordPress.org release history."
+msgstr "A telepített verzió nem szerepel a WordPress.org ellenőrzött kiadásai között."
+
+msgid "The local Extra permission changed. No further Extra step may start with the previous permission."
+msgstr "Az Extra helyi jogosultsága megváltozott. A korábbi felhatalmazással további művelet nem indítható."
+
+msgid "The local Operator connection used by Extra is no longer active. Review its local status."
+msgstr "Az Extra által használt Operator-kapcsolat már nem aktív. Ellenőrizd az állapotát a webhelyen."
+
+msgid "The local connection state changed or could not be saved. Read the current Connection status and retry the intended action."
+msgstr "A helyi kapcsolat állapota megváltozott, vagy a mentés sikertelen. Ellenőrizd a kapcsolat állapotát, majd próbáld újra a műveletet."
+
+msgid "The native operation did not return a conclusive result. Read the current WordPress state before deciding how to continue."
+msgstr "A művelet eredménye bizonytalan. Kérdezd le a WordPress jelenlegi állapotát, és az alapján dönts a folytatásról."
+
+msgid "The native theme update result requires independent readback."
+msgstr "A sablonfrissítés eredményét külön le kell kérdezni a WordPresstől."
+
+msgid "The plugin basename is invalid."
+msgstr "A bővítmény főfájljának relatív útvonala érvénytelen."
+
+msgid "The plugin has active dependents and cannot be deactivated safely."
+msgstr "Más aktív bővítmény használja ezt a bővítményt, ezért nem kapcsolható ki biztonságosan."
+
+msgid "The plugin lifecycle state changed after planning."
+msgstr "A bővítmény telepítési állapota a tervezés óta megváltozott."
+
+msgid "The plugin state changed after planning."
+msgstr "A bővítmény állapota a tervezés óta megváltozott."
+
+msgid "The provider could not confirm the requested integration state. Inspect the provider before retrying."
+msgstr "A szolgáltató nem tudta megerősíteni a kért integrációs állapotot. Újabb próbálkozás előtt ellenőrizd az állapotot a szolgáltatónál."
+
+msgid "The requested code placement could not be verified. Read its current state before continuing."
+msgstr "A kód kért elhelyezését nem sikerült igazolni. A folytatás előtt ellenőrizd a jelenlegi állapotot."
+
+msgid "The theme lifecycle state changed after planning."
+msgstr "A sablon telepítési állapota a tervezés óta megváltozott."
+
+msgid "Theme lifecycle changes are not enabled for multisite installations."
+msgstr "Webhelyhálózatban a sablonok életciklusának módosítása nincs engedélyezve."
+
+msgid "This Extra connection request is expired, already used or does not match this site. Start a fresh request in the Extra settings."
+msgstr "A kapcsolódási kérés lejárt, már felhasználták, vagy másik webhelyhez tartozik. Indíts új kérést az Extra beállításaiban."
+
+msgid "This Extra request does not match the current site, version or local permission. Read the current Extra status and prepare a fresh plan."
+msgstr "Az Extra kérése eltér a jelenlegi webhelytől, verziótól vagy helyi felhatalmazástól. Kérdezd le az Extra állapotát, és készíts új tervet."
+
+msgid "This account cannot activate plugins."
+msgstr "Ezzel a fiókkal nem kapcsolhatsz be bővítményeket."
+
+msgid "This account cannot activate themes."
+msgstr "Ezzel a fiókkal nem kapcsolhatsz be sablonokat."
+
+msgid "This account cannot change plugin activation."
+msgstr "Ezzel a fiókkal nem módosíthatod a bővítmények aktív állapotát."
+
+msgid "This account cannot delete plugins."
+msgstr "Ezzel a fiókkal nem törölhetsz bővítményeket."
+
+msgid "This account cannot install plugins."
+msgstr "Ezzel a fiókkal nem telepíthetsz bővítményeket."
+
+msgid "This account cannot install themes."
+msgstr "Ezzel a fiókkal nem telepíthetsz sablonokat."
+
+msgid "This account cannot update plugins."
+msgstr "Ezzel a fiókkal nem frissíthetsz bővítményeket."
+
+msgid "This operation is outside the available, locally granted Extra permissions. Inspect the current capabilities; reinstalling Extra does not grant permission."
+msgstr "A műveletre nem terjed ki az Extra helyi felhatalmazása. Ellenőrizd a rendelkezésre álló műveleteket és a helyben megadott jogosultságokat. Az újratelepítés nem ad hozzáférést."
+
+msgid "This operation was already dispatched. Read its native result before attempting another write."
+msgstr "A műveletet már elküldtük végrehajtásra. Újabb módosítás előtt kérdezd le az eredményt a WordPressből."
+
+msgid "This permission now covers more tasks. Select it again if you want to allow them."
+msgstr "Ez az engedély most többféle feladatra szól. Ha ezeket is az AI-ra bíznád, jelöld be újra."
+
+msgid "To remove a permission, clear its checkbox and save."
+msgstr "Az engedély visszavonásához vedd ki a pipát, majd ments."
+
+msgid "Update WordPress.org plugin lifecycle"
+msgstr "WordPress.org-bővítmény telepítési állapotának módosítása"
+
+msgid "Update WordPress.org theme lifecycle"
+msgstr "WordPress.org-sablon telepítési állapotának módosítása"
+
+msgid "Update a marketing integration"
+msgstr "Marketingintegráció módosítása"
+
+msgid "Update exact plugin state"
+msgstr "Adott bővítmény állapotának módosítása"
+
+msgid "Updates one installed plugin to the exact currently offered newer WordPress version, restores one exact older official WordPress.org release, and/or changes activation status with an exact precondition."
+msgstr "Frissíti a telepített bővítményt a WordPress által felajánlott pontos újabb verzióra, visszaállítja a megadott korábbi hivatalos WordPress.org-verziót, illetve módosítja az aktív állapotot. Minden művelet a várt kiinduló állapothoz kötött."
+
+msgid "Use the exact plugin-state Ability for updates and activation changes."
+msgstr "Frissítéshez és az aktív állapot módosításához használd az adott bővítmény állapotát kezelő műveletet."
+
+msgid "Uses the installed native frontend-code storage. Changes require exact approved code, placement and current state. The storage provider continues to render the result without MiraQlum."
+msgstr "A weboldal kódját a már telepített bővítmény tárolja. A módosításhoz szükség van a pontos, jóváhagyott kódra, az elhelyezésre és a jelenlegi állapotra. A bővítmény a MiraQlum eltávolítása után is megjeleníti az eredményt."
+
+msgid "Waiting for confirmation"
+msgstr "Megerősítésre vár"
+
+msgid "What can your AI do for you?"
+msgstr "Mit végezhet el neked az AI?"
+
+msgid "WordPress could not save this change. Review the current permissions below and try again."
+msgstr "A WordPress nem tudta menteni a módosítást. Nézd át az alább látható engedélyeket, majd próbáld újra."
+
+msgid "WordPress did not confirm plugin deactivation."
+msgstr "A WordPress nem igazolta a bővítmény kikapcsolását."
+
+msgid "WordPress did not confirm plugin deletion."
+msgstr "A WordPress nem igazolta a bővítmény törlését."
+
+msgid "WordPress did not confirm the plugin installation."
+msgstr "A WordPress nem igazolta a bővítmény telepítését."
+
+msgid "WordPress did not confirm the plugin update."
+msgstr "A WordPress nem igazolta a bővítmény frissítését."
+
+msgid "WordPress did not confirm the plugin version restore."
+msgstr "A WordPress nem igazolta a korábbi bővítményverzió visszaállítását."
+
+msgid "WordPress did not confirm the theme installation."
+msgstr "A WordPress nem igazolta a sablon telepítését."
+
+msgid "WordPress.org did not return an exact plugin identity."
+msgstr "A WordPress.org nem adott vissza egyértelmű bővítményazonosítót."
+
+msgid "WordPress.org did not return an exact release history for the installed plugin."
+msgstr "A WordPress.org nem adott vissza pontos kiadástörténetet a telepített bővítményhez."
+
+msgid "WordPress.org did not return an exact theme identity."
+msgstr "A WordPress.org nem adott vissza egyértelmű sablonazonosítót."
+
+msgid "Your choices are saved on this site. Check the Operator connection, then save again."
+msgstr "A webhely mentette a választásodat. Ellenőrizd az Operator kapcsolatát, majd ments újra."
+
+msgid "Your choices are saved on this site. Save again to check whether they are ready to use."
+msgstr "A webhely mentette a választásodat. Kattints újra az Engedélyek mentése gombra az állapot ellenőrzéséhez."
+
+msgid "Your permission is active. Describe the task in your AI conversation so it can check suitable options for this site."
+msgstr "Az engedélyed aktív. Írd le a feladatot az AI-beszélgetésben, hogy az AI megnézhesse, milyen megoldás használható ezen a webhelyen."
+
+msgid "Your permissions are active. Ask for a task in your existing AI conversation."
+msgstr "Az engedélyeid aktívak. A meglévő AI-beszélgetésben már kérhetsz feladatot."

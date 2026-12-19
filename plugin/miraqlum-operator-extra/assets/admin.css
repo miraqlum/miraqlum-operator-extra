@@ -1,0 +1,45 @@
+.mqextra-admin {
+    --mqextra-ink: #18243b;
+    --mqextra-muted: #526178;
+    --mqextra-line: #dce1eb;
+    --mqextra-accent: #5c55a6;
+    max-width: 760px;
+    padding: 18px 20px 36px 0;
+    color: var(--mqextra-ink);
+}
+.mqextra-admin .mqextra-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0 22px; }
+.mqextra-admin .mqextra-brand { display: flex; align-items: center; gap: 12px; }
+.mqextra-admin .mqextra-version { padding: 6px 10px; border: 1px solid #e3e8f0; border-radius: 999px; background: #fff; color: #59677c; font-size: 12px; line-height: 1.55; white-space: nowrap; }
+.mqextra-admin .mqextra-heading h1 { margin: 0; padding: 0; color: var(--mqextra-ink); line-height: 1.18; }
+.mqextra-admin .mqextra-heading img { flex: 0 0 auto; object-fit: contain; }
+.mqextra-admin .mqextra-panel { background: #fff; border: 1px solid var(--mqextra-line); border-radius: 12px; overflow: hidden; }
+.mqextra-admin .mqextra-status { padding: 20px 26px; background: #f5f4fc; border-bottom: 1px solid var(--mqextra-line); }
+.mqextra-admin .mqextra-status-ready { background: #edf7f1; }
+.mqextra-admin .mqextra-status-error, .mqextra-admin .mqextra-status-inactive { background: #fff7ea; }
+.mqextra-admin .mqextra-status h2 { margin: 0; font-size: 17px; color: var(--mqextra-ink); }
+.mqextra-admin p { color: var(--mqextra-muted); font-size: 14px; line-height: 1.55; }
+.mqextra-admin .mqextra-status p, .mqextra-admin .mqextra-choice p { margin: 4px 0 0; }
+.mqextra-admin a { color: var(--mqextra-accent); }
+.mqextra-admin .mqextra-status a { display: inline-block; margin-top: 6px; }
+.mqextra-admin .mqextra-status a + a { margin-inline-start: 14px; }
+.mqextra-admin fieldset { border: 0; min-width: 0; margin: 0; padding: 0 26px 24px; }
+.mqextra-admin legend { padding: 24px 0 2px; color: var(--mqextra-ink); font-size: 21px; font-weight: 600; line-height: 1.3; }
+.mqextra-admin .mqextra-choice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 13px; padding: 18px 0; border-bottom: 1px solid var(--mqextra-line); }
+.mqextra-admin .mqextra-choice input { margin: 3px 0 0; }
+.mqextra-admin .mqextra-choice label { color: var(--mqextra-ink); font-size: 15px; font-weight: 600; }
+.mqextra-admin #mqextra-integrations-review { margin-top: 8px; color: var(--mqextra-ink); font-weight: 600; }
+.mqextra-admin .mqextra-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 18px; }
+.mqextra-admin .mqextra-footer p { margin: 0; font-size: 13px; }
+.mqextra-admin .button-primary { min-height: 36px; border-radius: 6px; background: var(--mqextra-accent); border-color: var(--mqextra-accent); }
+.mqextra-admin .button-primary:hover, .mqextra-admin .button-primary:focus { background: #484286; border-color: #484286; }
+.mqextra-admin :focus-visible { outline: 2px solid var(--mqextra-accent); outline-offset: 3px; }
+@media (max-width: 782px) {
+    .mqextra-admin { padding: 12px 0 24px; }
+    .mqextra-admin .mqextra-heading { align-items: flex-start; flex-direction: column; }
+    .mqextra-admin .mqextra-heading img { width: 36px; height: 36px; }
+    .mqextra-admin .mqextra-heading h1 { font-size: 23px; }
+    .mqextra-admin fieldset { padding: 0 16px 18px; }
+    .mqextra-admin legend { padding-top: 18px; }
+    .mqextra-admin .mqextra-status { padding: 16px; }
+    .mqextra-admin .mqextra-choice input { margin-top: 0; }
+}

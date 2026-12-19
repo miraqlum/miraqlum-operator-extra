@@ -1,0 +1,81 @@
+{
+  "slug": "miraqlum-operator-extra",
+  "version": "1.1.2",
+  "artifact": "miraqlum-operator-extra-1.1.2.zip",
+  "bytes": 511218,
+  "sha256": "0b16261fa96417b7800d5b0c97d3f1da1dd80b7610d44f3d48c866bb2c8531b5",
+  "files": [
+    {
+      "path": "miraqlum-operator-extra/LICENSE.txt",
+      "sha256": "b90ed8150a6d371c84b7dbaa680cd0e9893ef7c2558765e1e00930513efcfe3b"
+    },
+    {
+      "path": "miraqlum-operator-extra/assets/admin.css",
+      "sha256": "1f7af2a17a0f252259dce77a120bc4fa5733f455bf5e6ca0ee2bb34239ebc2a5"
+    },
+    {
+      "path": "miraqlum-operator-extra/assets/miraqlum-operator-extra-icon.png",
+      "sha256": "5be3b92ca48aaf77c107a51e347373804e5ad544088b93d622838d18d613f469"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/admin.php",
+      "sha256": "1dc953d2fc29a87d8656d0e88859869099335dcf8c64989dd91fac990b5451e6"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/authority.php",
+      "sha256": "c932b767e5e2171e319c4f1d669eb8a9b415392655111ce8a64dc00ae22da0cc"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/code-placement.php",
+      "sha256": "94d0323024ab6e5dd57fb8e4d02b7a9f978c0b28ea2a041624754f6cf8f43bb9"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/integrations.php",
+      "sha256": "47a5449ad437187b2cabf87f24340a4c318497d8109f49557121c2f644a9aabb"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/local-state.php",
+      "sha256": "7c2e15192e1bd1075c73b4f9c5efcdd1a3d4ecec1815109efff6dafc73d6d896"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/maintenance.php",
+      "sha256": "b5395146f5554e39e45afb4e220dc145f59cb6654f3b973c32157c425395a9a7"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/placement-provider.json",
+      "sha256": "a0fb11c8f022bed714d097592207a8539223a66e717c44a8dc52d33c06ab836e"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/provider-table.php",
+      "sha256": "cc42575b712c79fca70749f0b1a0d91c44caa215fc81d8a19eefb70515f7b7a2"
+    },
+    {
+      "path": "miraqlum-operator-extra/includes/updater.php",
+      "sha256": "51724adf5f6eca2763eb433dd7490113eb0ee32df55d612876db53c8ab2735d9"
+    },
+    {
+      "path": "miraqlum-operator-extra/languages/miraqlum-operator-extra-hu_HU.mo",
+      "sha256": "11247bf81fec8303388ff2edf501b5abf082f87ab95cd9ffef7b4e8c09027091"
+    },
+    {
+      "path": "miraqlum-operator-extra/languages/miraqlum-operator-extra-hu_HU.po",
+      "sha256": "20de937a6ee1daa7a7748941eceded20d6fc26f56d147aaeb4b642f8498ce405"
+    },
+    {
+      "path": "miraqlum-operator-extra/languages/miraqlum-operator-extra.pot",
+      "sha256": "63a60c95bb5b617d30e6f86fc0eb3f055f950e2875233c6f645cd002a1bd3b1c"
+    },
+    {
+      "path": "miraqlum-operator-extra/miraqlum-operator-extra.php",
+      "sha256": "459acf72b8f4b96e6bac8ce3229e7a99a9cdcced21695127b003644d197acbe0"
+    },
+    {
+      "path": "miraqlum-operator-extra/readme.txt",
+      "sha256": "453fc2672ff3e91d9637a09829cf0ea48c20e6852ea52ee4319fb04a3fce86b9"
+    },
+    {
+      "path": "miraqlum-operator-extra/uninstall.php",
+      "sha256": "ced5a1363f91023e235fba5b09021462f5954bbe8bc04a0ac628779425ccdb43"
+    }
+  ]
+}
