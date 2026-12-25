@@ -1,7 +1,7 @@
 {
   "slug": "miraqlum-operator-extra",
-  "version": "1.1.3",
-  "bytes": 512739,
-  "sha256": "b273cefc6bb669e799bcc22e82c73b3c35109da02e72bef07bcc73f3aa23f24b",
-  "package": "https://github.com/miraqlum/miraqlum-operator-extra/releases/download/v1.1.3/miraqlum-operator-extra-1.1.3.zip"
+  "version": "1.1.4",
+  "bytes": 513042,
+  "sha256": "a06e02ba0f2b5e8e7104fece8c409ad7ad42f54af09a88940fc3242380dc3e89",
+  "package": "https://github.com/miraqlum/miraqlum-operator-extra/releases/download/v1.1.4/miraqlum-operator-extra-1.1.4.zip"
 }
