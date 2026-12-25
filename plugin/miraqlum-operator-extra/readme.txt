@@ -1,5 +1,5 @@
 === MiraQlum Operator Extra ===
-Version: 1.1.3
+Version: 1.1.4
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -50,6 +50,9 @@ Az Extra a MiraQlum Operator ingyenes kiegészítője. A WordPressben választha
 Részletes magyar leírás: https://github.com/miraqlum/miraqlum-operator-extra/blob/main/README.hu.md
 
 == Changelog ==
+
+= 1.1.4 =
+* An installed plugin can be looked up by its WordPress.org name when a single-file plugin is also installed. Updating, activating or removing it no longer stops with an identity error in that case.
 
 = 1.1.3 =
 * Update an installed plugin to the current verified WordPress.org release while retaining its activation state.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4
+
+- An installed plugin can be looked up by its WordPress.org name when a single-file plugin is also installed. Updating, activating or removing it no longer stops with an identity error in that case.
+
 ## 1.1.3
 
 - Update an installed plugin to the current WordPress.org release while keeping it active or inactive.

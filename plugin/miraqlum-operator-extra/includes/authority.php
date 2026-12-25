@@ -211,9 +211,16 @@ final class Authority {
         return self::status();
     }
 
+    /** A saved permission survives later 1.x updates; a newer or unknown version does not count. */
+    private static function supported_version( mixed $version ): bool {
+        return in_array( $version, array( VERSION, '0.1.2', '0.1.1' ), true )
+            || ( is_string( $version ) && preg_match( '/^1(?:\.\d+){2}$/D', $version )
+                && version_compare( $version, '1.1.2', '>=' ) && version_compare( $version, VERSION, '<' ) );
+    }
+
     private static function matches_base( array $state ): bool {
         $base = self::base();
-        if ( ! $base || ! in_array( $state['version'] ?? '', array( VERSION, '1.1.2', '0.1.2', '0.1.1' ), true ) ) { return false; }
+        if ( ! $base || ! self::supported_version( $state['version'] ?? '' ) ) { return false; }
         foreach ( $base as $key => $value ) { if ( $value !== ( $state[$key] ?? null ) ) { return false; } }
         $actor = get_userdata( (int) ( $state['actor_id'] ?? 0 ) );
         return $actor && user_can( $actor, 'manage_options' );

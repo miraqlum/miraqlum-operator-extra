@@ -634,7 +634,9 @@ final class Maintenance {
             $entry = is_object( $updates ) && isset( $updates->response[ $plugin ] ) ? $updates->response[ $plugin ] : ( is_object( $updates ) && isset( $updates->no_update[ $plugin ] ) ? $updates->no_update[ $plugin ] : null );
             $entry_slug = is_object( $entry ) && isset( $entry->slug ) ? (string) $entry->slug : '';
             if ( $slug === $entry_slug ) { $candidates[] = $plugin; }
-            elseif ( '' === $entry_slug || $slug === $directory ) { $unverified = true; }
+            elseif ( $slug === $directory ) { $unverified = true; }
+            // A single file in the plugins folder matters only when its own name points to this plugin.
+            elseif ( '' === $entry_slug && in_array( $slug, array( basename( $plugin, '.php' ), sanitize_title( $data['Name'] ), $data['TextDomain'] ), true ) ) { $unverified = true; }
         }
         $candidates = array_values( array_unique( $candidates ) );
         if ( count( $candidates ) > 1 ) {

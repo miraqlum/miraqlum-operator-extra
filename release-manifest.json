@@ -1,9 +1,9 @@
 {
   "slug": "miraqlum-operator-extra",
-  "version": "1.1.3",
-  "artifact": "miraqlum-operator-extra-1.1.3.zip",
-  "bytes": 512739,
-  "sha256": "b273cefc6bb669e799bcc22e82c73b3c35109da02e72bef07bcc73f3aa23f24b",
+  "version": "1.1.4",
+  "artifact": "miraqlum-operator-extra-1.1.4.zip",
+  "bytes": 513042,
+  "sha256": "a06e02ba0f2b5e8e7104fece8c409ad7ad42f54af09a88940fc3242380dc3e89",
   "files": [
     {
       "path": "miraqlum-operator-extra/LICENSE.txt",
@@ -23,7 +23,7 @@
     },
     {
       "path": "miraqlum-operator-extra/includes/authority.php",
-      "sha256": "bb1fa35818a25d97f1faa4a903681f0d4a8cdb9aba12f2baa7fca097b302d231"
+      "sha256": "88e5b44a0cd48a0d4ecaf104f5a2ec3f45cb2a466ea0545adff7af41911ad1c0"
     },
     {
       "path": "miraqlum-operator-extra/includes/code-placement.php",
@@ -39,7 +39,7 @@
     },
     {
       "path": "miraqlum-operator-extra/includes/maintenance.php",
-      "sha256": "6f2c267167bbf3b94f45f022cf9725ce69db9d3f72d252a24fc3b887ffb331b0"
+      "sha256": "5e952f82f3fb320592c18efaa10562a6ca39e2fe4fb8ef5a1ab1f6b258c8c94d"
     },
     {
       "path": "miraqlum-operator-extra/includes/placement-provider.json",
@@ -59,19 +59,19 @@
     },
     {
       "path": "miraqlum-operator-extra/languages/miraqlum-operator-extra-hu_HU.po",
-      "sha256": "bb08f64e4e64a48908c13d396e132b6c797d14650a224a2be8aa7fc8ee238331"
+      "sha256": "8d202fce679670a976d630123494cd6d4fcc9ae081960bf5426c40722057ddad"
     },
     {
       "path": "miraqlum-operator-extra/languages/miraqlum-operator-extra.pot",
-      "sha256": "1ff6979fcf0a1ec935b100f994043285403a3724de841e7bdf87ef3e6b516e93"
+      "sha256": "2e483a85201ee73fd9b45499feff670fbdb995a7cdf192cb3982961cfbdf542f"
     },
     {
       "path": "miraqlum-operator-extra/miraqlum-operator-extra.php",
-      "sha256": "dd6fd1a417ed30ce061eede70e82be817e6f6cac0a7f34ef24108e5cb784ca7c"
+      "sha256": "dcf2e20e634cdbb37974ae675db7c090c4865e07cc37ac15c549ae7e045d4788"
     },
     {
       "path": "miraqlum-operator-extra/readme.txt",
-      "sha256": "3e547b5f9eef84d431f71f4a9c41ce4250573efd0a3ba50fc1150e1ebb5487b7"
+      "sha256": "18165a6ebb778dc216be4c1be77c4ddf4248400d59a56c89b3f3e5ccc3b96d2f"
     },
     {
       "path": "miraqlum-operator-extra/uninstall.php",
