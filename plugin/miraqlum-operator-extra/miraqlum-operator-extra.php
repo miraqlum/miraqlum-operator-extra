@@ -4,7 +4,7 @@
  * Description: Free add-on for MiraQlum Operator: supported WordPress plugin and theme maintenance, website code and service integrations, with your permission.
  * Plugin URI: https://github.com/miraqlum/miraqlum-operator-extra
  * Author URI: https://operator.miraqlum.com/
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires PHP: 8.1
  * Requires at least: 6.9
  * Author: MiraQlum
@@ -16,7 +16,7 @@
 namespace MiraQlum\OperatorExtra;
 
 defined( 'ABSPATH' ) || exit;
-const VERSION = '1.1.4';
+const VERSION = '1.1.5';
 const PLUGIN_FILE = __FILE__;
 
 require_once __DIR__ . '/includes/local-state.php';

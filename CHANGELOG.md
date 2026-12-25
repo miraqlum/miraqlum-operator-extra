@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.5
+
+- The plugin details window in WordPress now opens and shows what Extra does, how to install it, what changed, its requirements and the download. Before this version it only said "Plugin not found."
+- The Updates screen shows the Extra icon and whether the new version was tested with your WordPress.
+- "Check again" on the Updates screen now looks for a new Extra version right away.
+- Your AI can look up an installed plugin right after another plugin was updated or replaced. This could briefly stop with an identity error.
+
 ## 1.1.4
 
 - An installed plugin can be looked up by its WordPress.org name when a single-file plugin is also installed. Updating, activating or removing it no longer stops with an identity error in that case.
