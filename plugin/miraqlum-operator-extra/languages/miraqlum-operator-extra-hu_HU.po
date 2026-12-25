@@ -424,3 +424,32 @@ msgstr "Az engedélyed aktív. Írd le a feladatot az AI-beszélgetésben, hogy 
 
 msgid "Your permissions are active. Ask for a task in your existing AI conversation."
 msgstr "Az engedélyeid aktívak. A meglévő AI-beszélgetésben már kérhetsz feladatot."
+
+msgid "All versions and changes on GitHub"
+msgstr "Az összes verzió és változás a GitHubon"
+
+msgid "Download the latest version (ZIP)"
+msgstr "A legújabb verzió letöltése (ZIP)"
+
+#, php-format
+msgid "Download version %s (ZIP)"
+msgstr "Letöltés: %s verzió (ZIP)"
+
+msgid "Open MiraQlum → Extra, select the tasks you want to allow, and save."
+msgstr "Nyisd meg a MiraQlum → Extra oldalt, jelöld be, milyen feladatokat engedélyezel, majd ments."
+
+msgid "Open Plugins → Add Plugin → Upload Plugin, choose the ZIP file, then install and activate it."
+msgstr "Nyisd meg a Bővítmények → Bővítmény hozzáadása → Bővítmény feltöltése oldalt, válaszd ki a ZIP-fájlt, majd telepítsd és kapcsold be."
+
+msgid "WordPress could not reach GitHub just now, so the latest changes cannot be shown here. Extra keeps working. Try again a little later, or open the list on GitHub."
+msgstr "A WordPress most nem érte el a GitHubot, ezért itt nem látszanak a legújabb változások. Az Extra továbbra is működik. Próbáld újra kicsit később, vagy nyisd meg a listát a GitHubon."
+
+msgid "WordPress offers later versions on the Plugins screen. Your permissions stay active after an update."
+msgstr "Az újabb verziókat a WordPress a Bővítmények oldalon ajánlja fel. Az engedélyeid a frissítés után is aktívak maradnak."
+
+#, php-format
+msgid "You can read what changed in version %s on GitHub."
+msgstr "A GitHubon elolvashatod, mi változott. Verzió: %s."
+
+msgid "You decide which tasks to allow under MiraQlum → Extra, and you can remove a permission at any time."
+msgstr "A MiraQlum → Extra oldalon te döntöd el, milyen feladatokat engedélyezel, és bármikor visszavonhatod az engedélyt."

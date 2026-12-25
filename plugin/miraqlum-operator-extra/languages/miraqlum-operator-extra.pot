@@ -422,3 +422,32 @@ msgstr ""
 
 msgid "Your permissions are active. Ask for a task in your existing AI conversation."
 msgstr ""
+
+msgid "All versions and changes on GitHub"
+msgstr ""
+
+msgid "Download the latest version (ZIP)"
+msgstr ""
+
+#, php-format
+msgid "Download version %s (ZIP)"
+msgstr ""
+
+msgid "Open MiraQlum → Extra, select the tasks you want to allow, and save."
+msgstr ""
+
+msgid "Open Plugins → Add Plugin → Upload Plugin, choose the ZIP file, then install and activate it."
+msgstr ""
+
+msgid "WordPress could not reach GitHub just now, so the latest changes cannot be shown here. Extra keeps working. Try again a little later, or open the list on GitHub."
+msgstr ""
+
+msgid "WordPress offers later versions on the Plugins screen. Your permissions stay active after an update."
+msgstr ""
+
+#, php-format
+msgid "You can read what changed in version %s on GitHub."
+msgstr ""
+
+msgid "You decide which tasks to allow under MiraQlum → Extra, and you can remove a permission at any time."
+msgstr ""

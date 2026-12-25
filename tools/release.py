@@ -54,6 +54,10 @@ def main():
     feed={'slug':SLUG,'version':version,'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest(),'package':package}
     manifest=json.loads(git('show',tag+':release-manifest.json'))
     assert all(manifest[key] == feed[key] for key in ('slug','version','bytes','sha256')) and manifest['artifact']==name,'Versioned ZIP differs from the tagged release manifest'
+    # Shown in the WordPress plugin details window. Installed copies read at most 8192 bytes of this feed.
+    feed.update({key:manifest['details'][key] for key in ('requires','requires_php','tested','changelog')})
+    content=(json.dumps(feed,indent=2,ensure_ascii=False)+'\n').encode()
+    assert len(content)<8192,'Shorten the changelog: the update feed must stay below 8 KB'
     try:old=api('GET','/contents/stable.json?ref=main')
     except urllib.error.HTTPError as e:
         if e.code!=404:raise
@@ -66,7 +70,7 @@ def main():
     if old and current==feed:
         print('Verified both stable downloads; update feed already matches.')
         return
-    update={'message':'Update stable feed for '+tag,'branch':'main','content':base64.b64encode((json.dumps(feed,indent=2)+'\n').encode()).decode()}
+    update={'message':'Update stable feed for '+tag,'branch':'main','content':base64.b64encode(content).decode()}
     if old:update['sha']=old['sha']
     api('PUT','/contents/stable.json',update)
     print('Verified stable release and updated feed for '+tag)

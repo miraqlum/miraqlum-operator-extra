@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Admin {
     private const SLUG = 'miraqlum-operator-extra';
-    private const ICON = 'assets/miraqlum-operator-extra-icon.png';
+    public const ICON = 'assets/miraqlum-operator-extra-icon.png';
 
     public static function register_hooks(): void {
         add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
@@ -32,8 +32,11 @@ final class Admin {
     }
 
     public static function plugin_list_icon( string $hook ): void {
-        if ( 'plugins.php' !== $hook ) { return; }
-        $selector = '.plugins tr[data-plugin=' . wp_json_encode( plugin_basename( PLUGIN_FILE ) ) . '] .plugin-title > strong::before';
+        if ( 'plugins.php' === $hook ) {
+            $selector = '.plugins tr[data-plugin=' . wp_json_encode( plugin_basename( PLUGIN_FILE ) ) . '] .plugin-title > strong::before';
+        } elseif ( 'plugin-install.php' === $hook && self::SLUG === ( $_GET['plugin'] ?? '' ) && 'plugin-information' === ( $_GET['tab'] ?? '' ) ) {
+            $selector = '#plugin-information-title h2::before';
+        } else { return; }
         $url = wp_json_encode( plugins_url( self::ICON, PLUGIN_FILE ) );
         wp_add_inline_style( 'common', $selector . '{content:"";display:inline-block;width:28px;height:28px;vertical-align:middle;margin-inline-end:7px;background:center/contain no-repeat url(' . $url . ')}' );
     }

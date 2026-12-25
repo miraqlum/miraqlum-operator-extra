@@ -626,6 +626,11 @@ final class Maintenance {
     private function installed_plugin_for_wordpress_org_slug( string $slug ): string|\WP_Error|null {
         $this->load_plugin_api();
         $updates = get_site_transient( 'update_plugins' );
+        if ( ! isset( $updates->response ) && ! isset( $updates->no_update ) ) {
+            // WordPress clears this list whenever a plugin is replaced. Rebuild it before drawing a conclusion.
+            wp_update_plugins();
+            $updates = get_site_transient( 'update_plugins' );
+        }
         $candidates = array();
         $unverified = false;
         foreach ( get_plugins() as $plugin => $data ) {
